@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<acr:FieldReport xmlns:acr="https://example.org/astroclimate"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://example.org/astroclimate ../xsd/AstroClimate.xsd"
+                 version="1.0">
+
+  <acr:ReportId>r-2026-01-19-00077</acr:ReportId>
+  <acr:UserId>u-2026-00012</acr:UserId>
+  <acr:CapturedAt>2026-01-19T11:05:30Z</acr:CapturedAt>
+
+  <acr:Location>
+    <acr:Name>Casa de Campo (Madrid)</acr:Name>
+    <acr:Coordinates>
+      <acr:Lat>40.4146</acr:Lat>
+      <acr:Lon>-3.7483</acr:Lon>
+    </acr:Coordinates>
+  </acr:Location>
+
+  <acr:Activity>running</acr:Activity>
+
+  <acr:Observations>
+    <acr:Sky>partly_cloudy</acr:Sky>
+    <acr:TemperatureC>7.5</acr:TemperatureC>
+    <acr:WindKmh>18</acr:WindKmh>
+    <acr:HumidityPct>62</acr:HumidityPct>
+    <acr:UVIndex>2</acr:UVIndex>
+    <acr:Notes>Senderos húmedos, buena visibilidad.</acr:Notes>
+    <acr:Media>
+      <acr:PhotoUrl>https://example.org/uploads/r-2026-01-19-00077-1.jpg</acr:PhotoUrl>
+    </acr:Media>
+  </acr:Observations>
+
+  <acr:DataSources>
+    <acr:Source type="nasa-power">
+      <acr:Description>Enrichment via NASA POWER API (solar/meteo)</acr:Description>
+    </acr:Source>
+  </acr:DataSources>
+
+</acr:FieldReport>

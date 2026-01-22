@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  targetNamespace="https://example.org/astroclimate"
+  xmlns:acr="https://example.org/astroclimate"
+  elementFormDefault="qualified"
+  attributeFormDefault="unqualified">
+
+  <!-- =========================
+       Simple Types
+  ========================== -->
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="40"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ActivityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="running"/>
+      <xs:enumeration value="cycling"/>
+      <xs:enumeration value="hiking"/>
+      <xs:enumeration value="photography"/>
+      <xs:enumeration value="camping"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PlatformType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="android"/>
+      <xs:enumeration value="ios"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SkyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="clear"/>
+      <xs:enumeration value="partly_cloudy"/>
+      <xs:enumeration value="overcast"/>
+      <xs:enumeration value="fog"/>
+      <xs:enumeration value="rain"/>
+      <xs:enumeration value="storm"/>
+      <xs:enumeration value="snow"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="UnitsSystemType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="metric"/>
+      <xs:enumeration value="imperial"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- =========================
+       Global Elements (for refs)
+  ========================== -->
+
+  <xs:element name="UserId" type="acr:IdType"/>
+  <xs:element name="ReportId" type="acr:IdType"/>
+
+  <xs:element name="DisplayName" type="xs:string"/>
+  <xs:element name="Email" type="acr:EmailType"/>
+  <xs:element name="CreatedAt" type="xs:dateTime"/>
+
+  <xs:element name="CapturedAt" type="xs:dateTime"/>
+
+  <xs:element name="Activity" type="acr:ActivityType"/>
+
+  <xs:element name="Lat" type="xs:decimal"/>
+  <xs:element name="Lon" type="xs:decimal"/>
+  <xs:element name="Name" type="xs:string" />
+
+  <xs:element name="Sky" type="acr:SkyType"/>
+  <xs:element name="TemperatureC" type="xs:decimal"/>
+  <xs:element name="WindKmh" type="xs:decimal"/>
+  <xs:element name="HumidityPct" type="xs:decimal"/>
+  <xs:element name="UVIndex" type="xs:decimal"/>
+  <xs:element name="Notes" type="xs:string"/>
+
+  <xs:element name="PhotoUrl" type="xs:anyURI"/>
+
+  <xs:element name="Platform" type="acr:PlatformType"/>
+  <xs:element name="AppVersion" type="xs:string"/>
+  <xs:element name="Locale" type="xs:string"/>
+
+  <!-- =========================
+       Complex Types
+  ========================== -->
+
+  <xs:complexType name="UnitsType">
+    <xs:attribute name="system" type="acr:UnitsSystemType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AlertsType">
+    <xs:sequence>
+      <xs:element name="MaxWindKmh" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="MinTempC" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="MaxUVIndex" type="xs:decimal" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CoordinatesType">
+    <xs:sequence>
+      <xs:element ref="acr:Lat"/>
+      <xs:element ref="acr:Lon"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Coordinates" type="acr:CoordinatesType"/>
+
+  <xs:complexType name="LocationType">
+    <xs:sequence>
+      <xs:element ref="acr:Name" minOccurs="0"/>
+      <xs:element ref="acr:Coordinates"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Location" type="acr:LocationType"/>
+
+  <xs:complexType name="MediaType">
+    <xs:sequence>
+      <xs:element ref="acr:PhotoUrl" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Media" type="acr:MediaType"/>
+
+  <xs:complexType name="ObservationsType">
+    <xs:sequence>
+      <xs:element ref="acr:Sky" minOccurs="0"/>
+      <xs:element ref="acr:TemperatureC" minOccurs="0"/>
+      <xs:element ref="acr:WindKmh" minOccurs="0"/>
+      <xs:element ref="acr:HumidityPct" minOccurs="0"/>
+      <xs:element ref="acr:UVIndex" minOccurs="0"/>
+      <xs:element ref="acr:Notes" minOccurs="0"/>
+      <xs:element ref="acr:Media" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Observations" type="acr:ObservationsType"/>
+
+  <xs:complexType name="SourceType">
+    <xs:sequence>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="type" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="DataSourcesType">
+    <xs:sequence>
+      <xs:element name="Source" type="acr:SourceType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="DataSources" type="acr:DataSourcesType"/>
+
+  <xs:complexType name="UserType">
+    <xs:sequence>
+      <xs:element ref="acr:UserId"/>
+      <xs:element ref="acr:DisplayName"/>
+      <xs:element ref="acr:Email"/>
+      <xs:element ref="acr:CreatedAt"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="User" type="acr:UserType"/>
+
+  <xs:complexType name="PreferencesType">
+    <xs:sequence>
+      <xs:element name="Units" type="acr:UnitsType"/>
+      <xs:element ref="acr:Activity" minOccurs="0"/>
+      <xs:element name="Alerts" type="acr:AlertsType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Preferences" type="acr:PreferencesType"/>
+
+  <xs:complexType name="DeviceType">
+    <xs:sequence>
+      <xs:element ref="acr:Platform"/>
+      <xs:element ref="acr:AppVersion" minOccurs="0"/>
+      <xs:element ref="acr:Locale" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="Device" type="acr:DeviceType"/>
+
+  <xs:complexType name="UserProfileType">
+    <xs:sequence>
+      <xs:element ref="acr:User"/>
+      <xs:element ref="acr:Preferences" minOccurs="0"/>
+      <xs:element ref="acr:Device" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="FieldReportType">
+    <xs:sequence>
+      <xs:element ref="acr:ReportId"/>
+      <xs:element ref="acr:UserId"/>
+      <xs:element ref="acr:CapturedAt"/>
+      <xs:element ref="acr:Location"/>
+      <xs:element ref="acr:Activity"/>
+      <xs:element ref="acr:Observations" minOccurs="0"/>
+      <xs:element ref="acr:DataSources" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <!-- =========================
+       Root Elements (Declarations!)
+  ========================== -->
+
+  <xs:element name="UserProfile" type="acr:UserProfileType"/>
+  <xs:element name="FieldReport" type="acr:FieldReportType"/>
+
+</xs:schema>
+

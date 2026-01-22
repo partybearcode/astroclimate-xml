@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<acr:UserProfile xmlns:acr="https://example.org/astroclimate"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://example.org/astroclimate ../xsd/AstroClimate.xsd"
+                 version="1.0">
+
+  <acr:User>
+    <acr:UserId>u-2026-00012</acr:UserId>
+    <acr:DisplayName>Ana</acr:DisplayName>
+    <acr:Email>ana@example.com</acr:Email>
+    <acr:CreatedAt>2026-01-19T10:15:00Z</acr:CreatedAt>
+  </acr:User>
+
+  <acr:Preferences>
+    <acr:Units system="metric"/>
+    <acr:Activity>hiking</acr:Activity>
+    <acr:Alerts>
+      <acr:MaxWindKmh>40</acr:MaxWindKmh>
+      <acr:MinTempC>-2</acr:MinTempC>
+      <acr:MaxUVIndex>8</acr:MaxUVIndex>
+    </acr:Alerts>
+  </acr:Preferences>
+
+  <acr:Device>
+    <acr:Platform>android</acr:Platform>
+    <acr:AppVersion>1.2.0</acr:AppVersion>
+    <acr:Locale>es-ES</acr:Locale>
+  </acr:Device>
+
+</acr:UserProfile>

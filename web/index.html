@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>AstroClimate XML Client</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+    <!-- Popper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+    <script src="js/astroclimate.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="app-body">
+    <nav class="navbar navbar-expand-md bg-dark navbar-dark app-nav">
+        <a class="navbar-brand" href="#">AstroClimate XML Client</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+            <ul class="navbar-nav">
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-header">
+        <div class="container-fluid app-shell">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-eyebrow">Mission ops console</div>
+                    <h1>AstroClimate RESTful XML</h1>
+                    <p class="hero-lead">Mission-grade client for the AstroClimate XML API, aligned with the XML/XSD definitions in this project.</p>
+                    <p class="hero-sub">Create user profiles and field reports, then review them in each tab.</p>
+                    <div class="hero-meta">
+                        <span>Schema-safe</span>
+                        <span>Telemetry ready</span>
+                        <span>Audit ready</span>
+                    </div>
+                </div>
+                <div class="hero-panel">
+                    <div class="hero-stat">
+                        <span class="stat-label">Last sync</span>
+                        <span class="stat-value">00:17 UTC</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-label">Active profiles</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-label">Reports today</span>
+                        <span class="stat-value">08</span>
+                    </div>
+                    <div class="hero-divider"></div>
+                    <p class="hero-note">Tip: use tabs to switch between profile and field report submissions.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid app-shell">
+        <div class="layout-grid">
+            <section class="console-column">
+                <div class="panel-surface">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Mission Console</h2>
+                        <p class="panel-subtitle">Submit XML-ready telemetry with validated fields.</p>
+                    </div>
+                    <ul class="nav nav-tabs app-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-toggle="tab" href="#user_profiles">User Profiles</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#field_reports">Field Reports</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content app-tabs-content">
+                        <div class="tab-pane active container" id="user_profiles">
+                            <form id="form-user-profile" class="form-stack">
+                                <div class="form-group">
+                                    <label for="userId">User ID:</label>
+                                    <input type="text" class="form-control" id="userId" name="userId" />
+                                    <span class="field-error" id="error-user-id">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="displayName">Display Name:</label>
+                                    <input type="text" class="form-control" id="displayName" name="displayName" />
+                                    <span class="field-error" id="error-display-name">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email:</label>
+                                    <input type="email" class="form-control" id="email" name="email" />
+                                    <span class="field-error" id="error-email">*valid email required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="createdAt">Created At:</label>
+                                    <input type="datetime-local" class="form-control" id="createdAt" name="createdAt" />
+                                    <span class="field-error" id="error-created-at">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="unitsSystem">Units System:</label>
+                                    <select class="form-control" id="unitsSystem" name="unitsSystem">
+                                        <option value="">Select</option>
+                                        <option value="metric">metric</option>
+                                        <option value="imperial">imperial</option>
+                                    </select>
+                                    <span class="field-error" id="error-units-system">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="activity">Preferred Activity:</label>
+                                    <select class="form-control" id="activity" name="activity">
+                                        <option value="">Select</option>
+                                        <option value="running">running</option>
+                                        <option value="cycling">cycling</option>
+                                        <option value="hiking">hiking</option>
+                                        <option value="photography">photography</option>
+                                        <option value="camping">camping</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Alerts (optional):</label>
+                                    <div class="inline-alerts">
+                                        <input type="text" class="form-control" id="maxWindKmh" name="maxWindKmh" placeholder="Max wind (km/h)" />
+                                        <input type="text" class="form-control" id="minTempC" name="minTempC" placeholder="Min temp (C)" />
+                                        <input type="text" class="form-control" id="maxUVIndex" name="maxUVIndex" placeholder="Max UV index" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="platform">Device Platform:</label>
+                                    <select class="form-control" id="platform" name="platform">
+                                        <option value="">Select</option>
+                                        <option value="android">android</option>
+                                        <option value="ios">ios</option>
+                                    </select>
+                                    <span class="field-error" id="error-platform">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appVersion">App Version (optional):</label>
+                                    <input type="text" class="form-control" id="appVersion" name="appVersion" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="locale">Locale (optional):</label>
+                                    <input type="text" class="form-control" id="locale" name="locale" />
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                        <div class="tab-pane container" id="field_reports">
+                            <form id="form-field-report" class="form-stack">
+                                <div class="form-group">
+                                    <label for="reportId">Report ID:</label>
+                                    <input type="text" class="form-control" id="reportId" name="reportId" />
+                                    <span class="field-error" id="error-report-id">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reportUserId">User ID:</label>
+                                    <input type="text" class="form-control" id="reportUserId" name="reportUserId" />
+                                    <span class="field-error" id="error-report-user-id">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="capturedAt">Captured At:</label>
+                                    <input type="datetime-local" class="form-control" id="capturedAt" name="capturedAt" />
+                                    <span class="field-error" id="error-captured-at">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="locationName">Location Name (optional):</label>
+                                    <input type="text" class="form-control" id="locationName" name="locationName" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="lat">Latitude:</label>
+                                    <input type="text" class="form-control" id="lat" name="lat" />
+                                    <span class="field-error" id="error-lat">*valid decimal required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lon">Longitude:</label>
+                                    <input type="text" class="form-control" id="lon" name="lon" />
+                                    <span class="field-error" id="error-lon">*valid decimal required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="activityReport">Activity:</label>
+                                    <select class="form-control" id="activityReport" name="activityReport">
+                                        <option value="">Select</option>
+                                        <option value="running">running</option>
+                                        <option value="cycling">cycling</option>
+                                        <option value="hiking">hiking</option>
+                                        <option value="photography">photography</option>
+                                        <option value="camping">camping</option>
+                                    </select>
+                                    <span class="field-error" id="error-report-activity">*field required</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sky">Sky (optional):</label>
+                                    <select class="form-control" id="sky" name="sky">
+                                        <option value="">Select</option>
+                                        <option value="clear">clear</option>
+                                        <option value="partly_cloudy">partly_cloudy</option>
+                                        <option value="overcast">overcast</option>
+                                        <option value="fog">fog</option>
+                                        <option value="rain">rain</option>
+                                        <option value="storm">storm</option>
+                                        <option value="snow">snow</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="temperatureC">Temperature C (optional):</label>
+                                    <input type="text" class="form-control" id="temperatureC" name="temperatureC" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="windKmh">Wind km/h (optional):</label>
+                                    <input type="text" class="form-control" id="windKmh" name="windKmh" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="humidityPct">Humidity % (optional):</label>
+                                    <input type="text" class="form-control" id="humidityPct" name="humidityPct" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="uvIndex">UV Index (optional):</label>
+                                    <input type="text" class="form-control" id="uvIndex" name="uvIndex" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes">Notes (optional):</label>
+                                    <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="photoUrl">Photo URL (optional):</label>
+                                    <input type="text" class="form-control" id="photoUrl" name="photoUrl" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="sourceType">Data Source Type (optional):</label>
+                                    <input type="text" class="form-control" id="sourceType" name="sourceType" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="sourceDescription">Data Source Description (optional):</label>
+                                    <input type="text" class="form-control" id="sourceDescription" name="sourceDescription" />
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="feed-column">
+                <div class="panel-surface">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Profile Feed</h2>
+                        <p class="panel-subtitle">Existing user profiles appear here.</p>
+                    </div>
+                    <div id="user_profiles_show" class="panel-card"></div>
+                </div>
+                <div class="panel-surface">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Field Report Feed</h2>
+                        <p class="panel-subtitle">Existing field reports appear here.</p>
+                    </div>
+                    <div id="field_reports_show" class="panel-card"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</body>
+
+</html>
